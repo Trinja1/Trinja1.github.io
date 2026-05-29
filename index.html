@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Axeleration LLC — Powering the Way People and Companies Find Each Other</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0D1B2A;
+      --navy2:  #1A2E44;
+      --amber:  #E8A020;
+      --amber2: #F5B942;
+      --cream:  #FAF7F2;
+      --warm-gray: #6B7280;
+      --light-gray: #F3F0EB;
+      --white:  #FFFFFF;
+      --text:   #1A1A2E;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+      color: var(--text);
+      background: var(--cream);
+      overflow-x: hidden;
+    }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(13, 27, 42, 0.97);
+      backdrop-filter: blur(10px);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+      border-bottom: 1px solid rgba(232,160,32,0.2);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo span { color: var(--amber); }
+
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--amber); }
+
+    .nav-cta {
+      background: var(--amber);
+      color: var(--navy) !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 4px;
+      font-weight: 700 !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--amber2) !important; color: var(--navy) !important; }
+
+    .hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 120px 5% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 50%, rgba(232,160,32,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 80% 30%, rgba(26,46,68,0.6) 0%, transparent 70%);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+      max-width: 800px;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+      position: relative;
+    }
+
+    .hero h1 em { font-style: normal; color: var(--amber); }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.7);
+      max-width: 580px;
+      line-height: 1.75;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+      position: relative;
+    }
+
+    .hero-btns {
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s forwards;
+      position: relative;
+    }
+
+    .btn-primary {
+      background: var(--amber);
+      color: var(--navy);
+      padding: 0.9rem 2rem;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover { background: var(--amber2); transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      padding: 0.9rem 2rem;
+      border-radius: 5px;
+      border: 2px solid rgba(255,255,255,0.3);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: border-color 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+
+    .btn-outline:hover { border-color: var(--amber); color: var(--amber); transform: translateY(-2px); }
+
+    .hero-stats {
+      display: flex; gap: 3rem; flex-wrap: wrap; justify-content: center;
+      margin-top: 5rem;
+      padding-top: 3rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      width: 100%;
+      max-width: 700px;
+      opacity: 0;
+      animation: fadeUp 0.8s 1s forwards;
+      position: relative;
+    }
+
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--amber);
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 0.25rem;
+    }
+
+    section { padding: 100px 5%; }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+      color: var(--navy);
+    }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--warm-gray);
+      line-height: 1.75;
+      max-width: 560px;
+    }
+
+    .how { background: var(--white); text-align: center; }
+    .how-header { margin-bottom: 4rem; }
+    .how-header .section-sub { margin: 0 auto; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .step {
+      padding: 2.5rem 2rem;
+      border-radius: 12px;
+      background: var(--cream);
+      border: 1px solid rgba(0,0,0,0.06);
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .step:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+
+    .step-num {
+      width: 48px; height: 48px;
+      background: var(--amber);
+      color: var(--navy);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin: 0 auto 1.5rem;
+    }
+
+    .step h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: var(--navy);
+    }
+
+    .step p { font-size: 0.95rem; color: var(--warm-gray); line-height: 1.7; }
+
+    .audiences {
+      background: var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      padding: 0;
+    }
+
+    .audience-panel {
+      padding: 100px 8%;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+
+    .audience-panel.connectors { background: var(--navy); }
+    .audience-panel.connectors .section-title { color: var(--white); }
+    .audience-panel.connectors .section-sub { color: rgba(255,255,255,0.65); }
+    .audience-panel.employers { background: var(--light-gray); }
+
+    .benefit-list {
+      list-style: none;
+      margin: 2rem 0 2.5rem;
+      display: flex; flex-direction: column; gap: 0.85rem;
+    }
+
+    .benefit-list li {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      font-size: 0.95rem; line-height: 1.6;
+    }
+
+    .audience-panel.connectors .benefit-list li { color: rgba(255,255,255,0.8); }
+    .audience-panel.employers .benefit-list li { color: var(--text); }
+
+    .check {
+      width: 20px; height: 20px;
+      background: var(--amber);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 2px;
+    }
+
+    .check::after { content: '✓'; font-size: 0.65rem; color: var(--navy); font-weight: 700; }
+
+    .mission {
+      background: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .mission-visual {
+      background: var(--navy);
+      border-radius: 16px;
+      padding: 3rem;
+      display: flex; flex-direction: column; gap: 1.5rem;
+    }
+
+    .mission-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+
+    .mission-card-icon {
+      width: 42px; height: 42px;
+      background: var(--amber);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+
+    .mission-card-text { color: rgba(255,255,255,0.85); font-size: 0.9rem; line-height: 1.5; }
+    .mission-card-text strong { color: var(--white); display: block; margin-bottom: 0.2rem; }
+
+    .cta-section {
+      background: var(--navy);
+      text-align: center;
+      padding: 100px 5%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(232,160,32,0.07) 0%, transparent 70%);
+    }
+
+    .cta-section .section-title { color: var(--white); position: relative; }
+    .cta-section .section-sub { color: rgba(255,255,255,0.6); margin: 0 auto 3rem; position: relative; }
+
+    .cta-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .cta-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(232,160,32,0.25);
+      border-radius: 12px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .cta-card:hover { background: rgba(255,255,255,0.08); border-color: var(--amber); }
+
+    .cta-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-card p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.6;
+      margin-bottom: 1.75rem;
+    }
+
+    footer {
+      background: #080F18;
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      padding: 2.5rem 5%;
+      font-size: 0.85rem;
+    }
+
+    footer a { color: var(--amber); text-decoration: none; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      .audiences { grid-template-columns: 1fr; }
+      .mission { grid-template-columns: 1fr; gap: 3rem; }
+      .cta-cards { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-stats { gap: 2rem; }
+      .audience-panel { padding: 60px 6%; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">Axeleration<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#connectors">Connectors</a></li>
+      <li><a href="#employers">Employers</a></li>
+      <li><a href="#contact" class="nav-cta">Get Started</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <p class="hero-eyebrow">Reimagining How Talent Gets Found</p>
+    <h1>The hiring system is broken.<br>We <em>fixed it.</em></h1>
+    <p>Axeleration connects great employers with exceptional mid-level data professionals — powered by a community of trusted connectors who know exactly who's worth knowing.</p>
+    <div class="hero-btns">
+      <a href="#connectors" class="btn-primary">Become a Connector</a>
+      <a href="#employers" class="btn-outline">Hire Top Talent</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">$0</div>
+        <div class="stat-label">Cost to join as connector</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">Fast</div>
+        <div class="stat-label">Time to first introduction</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">Real</div>
+        <div class="stat-label">Vetted candidates only</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="how-header">
+      <p class="section-label">The Process</p>
+      <h2 class="section-title">Simple. Human. Effective.</h2>
+      <p class="section-sub">No algorithms. No noise. Just real people connecting real talent with real opportunity.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Connectors Join</h3>
+        <p>Well-connected professionals in the data and tech space sign up to refer candidates they personally know and trust.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Employers Post Needs</h3>
+        <p>Companies looking for mid-level data talent share what they need. No job boards. Direct access to our connector network.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Introductions Are Made</h3>
+        <p>Connectors make warm introductions to candidates who are genuinely qualified — not just résumé matches.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3>Everyone Wins</h3>
+        <p>Employers hire faster. Candidates land better roles. Connectors earn meaningful income for connections they'd make anyway.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="audiences" id="connectors">
+    <div class="audience-panel connectors">
+      <p class="section-label">For Connectors</p>
+      <h2 class="section-title">Your network is worth more than you think.</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,0.65);">You already know talented people. You already know who's good. Axeleration gives you the infrastructure to earn real money from the connections you'd make for free.</p>
+      <ul class="benefit-list">
+        <li><span class="check"></span>Earn income for every successful hire you help make</li>
+        <li><span class="check"></span>No recruiting experience required — just genuine connections</li>
+        <li><span class="check"></span>Flexible — work around your existing schedule and career</li>
+        <li><span class="check"></span>Be part of a community that's changing how hiring works</li>
+        <li><span class="check"></span>Simple process with clear guidelines and full support</li>
+      </ul>
+      <a href="#contact" class="btn-primary">Join as a Connector</a>
+    </div>
+
+    <div class="audience-panel employers" id="employers">
+      <p class="section-label">For Employers</p>
+      <h2 class="section-title">Stop posting. Start hiring.</h2>
+      <p class="section-sub">Job boards are a graveyard. Your next great data hire isn't scrolling job postings — they're being referred by someone who actually knows them.</p>
+      <ul class="benefit-list">
+        <li><span class="check"></span>Access pre-vetted mid-level data professionals</li>
+        <li><span class="check"></span>Candidates come with personal recommendations, not just résumés</li>
+        <li><span class="check"></span>Transparent, competitive flat-fee pricing — no surprises</li>
+        <li><span class="check"></span>Faster time-to-hire than traditional recruiting</li>
+        <li><span class="check"></span>Only pay when you successfully hire</li>
+      </ul>
+      <a href="#contact" class="btn-primary">Find Your Next Hire</a>
+    </div>
+  </section>
+
+  <section style="background: var(--white); padding: 100px 5%;">
+    <div class="mission">
+      <div>
+        <p class="section-label">Our Mission</p>
+        <h2 class="section-title">Hiring should be human again.</h2>
+        <p class="section-sub">The best hires have always come through trusted referrals. We're building the infrastructure that makes that accessible at scale — turning the social capital people already have into something that benefits everyone.</p>
+        <p class="section-sub" style="margin-top: 1.25rem;">Axeleration was built by people who've been on both sides of a broken hiring system — and decided to do something about it.</p>
+      </div>
+      <div class="mission-visual">
+        <div class="mission-card">
+          <div class="mission-card-icon">🤝</div>
+          <div class="mission-card-text">
+            <strong>Trust-first matching</strong>
+            Every candidate comes with a personal voucher from someone in the network.
+          </div>
+        </div>
+        <div class="mission-card">
+          <div class="mission-card-icon">📊</div>
+          <div class="mission-card-text">
+            <strong>Data careers, deeply understood</strong>
+            We specialize in mid-level data roles — analysts, engineers, BI developers, and more.
+          </div>
+        </div>
+        <div class="mission-card">
+          <div class="mission-card-icon">🌐</div>
+          <div class="mission-card-text">
+            <strong>Community-powered</strong>
+            Our connectors are professionals who care about the people they refer — not just a commission.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section" id="contact">
+    <p class="section-label" style="position:relative;">Get Started</p>
+    <h2 class="section-title">Ready to be part of something better?</h2>
+    <p class="section-sub">Whether you're looking to earn from your network or find your next great hire, Axeleration was built for you.</p>
+    <div class="cta-cards">
+      <div class="cta-card">
+        <h3>I want to be a Connector</h3>
+        <p>Join our network, refer great candidates, and earn real income from your existing relationships.</p>
+        <a href="mailto:anyosokolenja@gmail.com?subject=I want to become a Connector" class="btn-primary">Sign Me Up</a>
+      </div>
+      <div class="cta-card">
+        <h3>I need to hire talent</h3>
+        <p>Tell us about your open data role and we'll connect you with pre-vetted, personally referred candidates.</p>
+        <a href="mailto:anyosokolenja@gmail.com?subject=We are looking to hire" class="btn-outline" style="color:var(--amber); border-color:var(--amber);">Let's Talk</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Axeleration LLC. All rights reserved. &nbsp;|&nbsp; <a href="mailto:anyosokolenja@gmail.com">anyosokolenja@gmail.com</a></p>
+  </footer>
+
+</body>
+</html>
